@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- órbita del globo -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,64 A30,10 0 1,0 84,64 A30,10 0 1,0 24,64 Z"
+        android:strokeColor="#3A4B7A"
+        android:strokeWidth="3" />
+    <!-- mástil -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,76 L54,47"
+        android:strokeColor="#EAF2FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.5" />
+    <!-- ondas -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M44,42 A14,14 0 0,1 64,42"
+        android:strokeColor="#4FE3D0"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.5" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M37,34 A23,23 0 0,1 71,34"
+        android:strokeAlpha="0.6"
+        android:strokeColor="#4FE3D0"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+    <path
+        android:fillColor="#4FE3D0"
+        android:pathData="M49,47 A5,5 0 1,0 59,47 A5,5 0 1,0 49,47 Z" />
+</vector>

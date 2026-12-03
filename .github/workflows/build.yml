@@ -7,10 +7,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      HAS_KEY: ${{ secrets.ANTENA_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Descomprimir la version mas nueva
+        run: |
+          ZIP=$(ls -1 *.zip | sort -V | tail -n 1)
+          echo "Usando $ZIP"
+          rm -rf proyecto && mkdir proyecto
+          unzip -q -o "$ZIP" -d proyecto
 
       - uses: actions/setup-java@v4
         with:
@@ -19,7 +24,8 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Compilar APK para instalar en tu teléfono
+      - name: Compilar APK
+        working-directory: proyecto/AntenaMundo
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
@@ -28,24 +34,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AntenaMundo-APK
-          path: app/build/outputs/apk/debug/*.apk
-
-      - name: Preparar llave de firma
-        if: env.HAS_KEY == 'true'
-        run: echo "${{ secrets.ANTENA_KEYSTORE_BASE64 }}" | base64 -d > ${{ runner.temp }}/antena.jks
-
-      - name: Compilar paquete para Play Store (.aab)
-        if: env.HAS_KEY == 'true'
-        env:
-          ANTENA_KEYSTORE: ${{ runner.temp }}/antena.jks
-          ANTENA_KEYSTORE_PASSWORD: ${{ secrets.ANTENA_KEYSTORE_PASSWORD }}
-          ANTENA_KEY_ALIAS: ${{ secrets.ANTENA_KEY_ALIAS }}
-          ANTENA_KEY_PASSWORD: ${{ secrets.ANTENA_KEY_PASSWORD }}
-        run: ./gradlew bundleRelease --stacktrace
-
-      - name: Subir paquete para Play Store
-        if: env.HAS_KEY == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: AntenaMundo-PlayStore
-          path: app/build/outputs/bundle/release/*.aab
+          path: proyecto/AntenaMundo/app/build/outputs/apk/debug/*.apk

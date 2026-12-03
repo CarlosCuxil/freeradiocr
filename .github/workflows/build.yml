@@ -1,0 +1,51 @@
+name: Compilar Antena Mundo
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.ANTENA_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar APK para instalar en tu teléfono
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AntenaMundo-APK
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Preparar llave de firma
+        if: env.HAS_KEY == 'true'
+        run: echo "${{ secrets.ANTENA_KEYSTORE_BASE64 }}" | base64 -d > ${{ runner.temp }}/antena.jks
+
+      - name: Compilar paquete para Play Store (.aab)
+        if: env.HAS_KEY == 'true'
+        env:
+          ANTENA_KEYSTORE: ${{ runner.temp }}/antena.jks
+          ANTENA_KEYSTORE_PASSWORD: ${{ secrets.ANTENA_KEYSTORE_PASSWORD }}
+          ANTENA_KEY_ALIAS: ${{ secrets.ANTENA_KEY_ALIAS }}
+          ANTENA_KEY_PASSWORD: ${{ secrets.ANTENA_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease --stacktrace
+
+      - name: Subir paquete para Play Store
+        if: env.HAS_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: AntenaMundo-PlayStore
+          path: app/build/outputs/bundle/release/*.aab

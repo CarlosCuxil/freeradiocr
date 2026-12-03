@@ -15,7 +15,9 @@ Hecho por Calin en Guatemala.
 | Segundo plano | Sigue sonando con la pantalla apagada, con otras apps abiertas o si cierras la app desde recientes |
 | Controles en todas partes | Notificación, pantalla bloqueada, audífonos, Bluetooth, reloj y Android Auto |
 | Android Auto | Favoritas, recientes, populares, top mundial, tus listas y búsqueda por voz |
+| Mundo | Globo con continentes reales: arrástralo, acércalo con dos dedos y, al detenerte sobre una ciudad, suena su radio. Las emisoras se ven como luces de ciudad |
 | Inicio | Globo que gira con las emisoras reales del mundo y botón **Viaje sorpresa** |
+| Podcasts | Top de tu país, búsqueda, seguir programas, episodios que recuerdan dónde te quedaste, velocidad 0.75x a 2x y saltos de 10/30 s. También en Android Auto |
 | Explorar | Búsqueda por nombre o por voz, por país, género e idioma; filtros de calidad y "solo las que funcionan" |
 | Reproductor | Canción que suena ahora (si la emisora la envía), botón para buscarla, compartir y abrir la web de la radio |
 | Reconexión automática | Si se cae el internet, vuelve a conectar sola |
@@ -97,5 +99,7 @@ app/src/main/java/com/calin/antenamundo/
 ## Créditos
 
 - Catálogo de emisoras: [Radio Browser](https://www.radio-browser.info), proyecto comunitario y gratuito.
+- Podcasts: directorio público de Apple Podcasts y el RSS de cada programa.
+- Mapa del mundo: [Natural Earth](https://www.naturalearthdata.com) (dominio público).
 - Logos y transmisiones: pertenecen a cada emisora.
 - Tipografías Unbounded y Sora: SIL Open Font License (ver carpeta `licenses`).
